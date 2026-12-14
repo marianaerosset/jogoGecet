@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Reserva de nome de usuário (único, sem diferenciar maiúsculas/minúsculas).
+    match /usernames/{name} {
+      allow get: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && name.size() >= 3 && name.size() <= 20;
+    }
+
+    // Uma pontuação (a melhor) por jogador. Leitura pública para o ranking.
+    match /scores/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'score', 'at', 'key'])
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.name is string
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.name.lower())).data.uid == uid
+        && (resource == null || request.resource.data.score > resource.data.score);
+    }
+  }
+}
+
