@@ -573,6 +573,7 @@ const errorMessages = {
   'auth/wrong-password': 'E-mail ou senha inválidos.',
   'auth/user-not-found': 'E-mail ou senha inválidos.',
   'auth/too-many-requests': 'Muitas tentativas. Aguarde um pouco e tente de novo.',
+  'timeout': 'O servidor demorou demais para responder. Verifique sua internet.',
   'auth/network-request-failed': 'Sem conexão com o servidor. Verifique sua internet.'
 };
 
@@ -640,10 +641,14 @@ $('home').onclick = leave;
 // Ver o pódio direto da tela de login, sem jogar.
 $('view-ranking').onclick = async () => {
   $('view-ranking').disabled = true;
-  $('auth-error').textContent = '';
+  $('auth-error').textContent = 'Carregando ranking...';
   try {
-    const { store, db } = await backend();
-    const snap = await store.getDocs(store.query(store.collection(db, 'scores'), store.orderBy('key', 'desc'), store.limit(5)));
+    const load = async () => {
+      const { store, db } = await backend();
+      return store.getDocs(store.query(store.collection(db, 'scores'), store.orderBy('key', 'desc'), store.limit(5)));
+    };
+    const snap = await Promise.race([load(), new Promise((_, reject) => setTimeout(() => reject({ code: 'timeout' }), 10000))]);
+    $('auth-error').textContent = '';
     showRanking(snap.docs.map(doc => ({ uid: doc.id, ...doc.data() })), null, Infinity, null, 'Ranking geral.');
   } catch (error) {
     $('auth-error').textContent = 'Ranking indisponível: ' + (errorMessages[error.code] || 'não foi possível falar com o servidor.');
