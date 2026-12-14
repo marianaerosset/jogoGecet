@@ -716,6 +716,8 @@ function leave() {
   show('auth', 'email');
 }
 $('home').onclick = leave;
+$('view-credits').onclick = () => show('credits', 'credits-title');
+$('credits-back').onclick = () => show('auth', 'email');
 // Ver o pódio direto da tela de login, sem jogar.
 $('view-ranking').onclick = async () => {
   $('view-ranking').disabled = true;
