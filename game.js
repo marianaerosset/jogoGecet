@@ -93,7 +93,18 @@ const categories = [
       ['Em "O Senhor dos Anéis", qual é o nome do hobbit encarregado de destruir o Um Anel?', ['Frodo Bolseiro', 'Bilbo Bolseiro', 'Samwise Gamgee', 'Peregrin Tûk'], 0],
       ['Qual é o nome da princesa que Mario costuma resgatar nos jogos da Nintendo?', ['Zelda', 'Peach', 'Daisy', 'Rosalina'], 1],
       ['Qual série da Netflix acompanha a história da família real britânica durante o reinado de Elizabeth II?', ['Bridgerton', 'Downton Abbey', 'The Crown', 'Vikings'], 2],
-      ['Qual destes jogos é um famoso simulador de vida criado por Will Wright?', ['Stardew Valley', 'Animal Crossing', 'SimCity', 'The Sims'], 3]]
+      ['Qual destes jogos é um famoso simulador de vida criado por Will Wright?', ['Stardew Valley', 'Animal Crossing', 'SimCity', 'The Sims'], 3]
+      ['No filme da Pixar "Toy Story", qual era o nome da criança dona dos brinquedos?', ['Andy', 'Edward', 'Danny', 'Matt'], 0],
+      ['Qual é a idade de Ash Ketchum em Pokémon quando ele começa sua jornada?', ['11', '10', '12', '9'], 1],
+      ['Quem é o Titã Encouraçado em "Attack on Titan"?', ['Armin Arlelt', 'Mikasa Ackermann', 'Reiner Braun', 'Eren Jaeger'], 2],
+      ['Qual é o alter ego do personagem da DC Comics "Superman"?', ['Bruce Wayne', 'Arthur Curry', 'John Jones', 'Clark Kent'], 3]
+      ['Qual é o nome do pai de Nemo na animação "Procurando Nemo"?', ['Bruce', 'Marlin', 'Gill', 'Crush'], 1],
+      ['Qual empresa japonesa criou o console PlayStation?', ['Nintendo', 'Sega', 'Sony', 'Atari'], 2],
+      ['Qual artista ficou mundialmente conhecido como o "Rei do Rock"?', ['Michael Jackson', 'Freddie Mercury', 'Elton John', 'Elvis Presley'], 3],
+      ['Em qual série um professor de química passa a fabricar metanfetamina após receber um diagnóstico de câncer?', ['Breaking Bad', 'The Walking Dead', 'Dexter', 'Prison Break'], 0],
+      ['Qual é a arma tradicional usada pelos cavaleiros Jedi na franquia "Star Wars"?', ['Arco laser', 'Sabre de luz', 'Espada de plasma', 'Lança estelar'], 1],
+      ['Qual personagem clássico da literatura infantil vive na Terra do Nunca e não quer crescer?', ['Pinóquio', 'O Pequeno Príncipe', 'Peter Pan', 'Oliver Twist'], 2],
+      ['Qual cantora brasileira alcançou o topo das paradas globais com a música "Envolver"?', ['Ivete Sangalo', 'Ludmilla', 'Luísa Sonza', 'Anitta'], 3]]
   },
 
   {
@@ -196,7 +207,12 @@ const categories = [
       ['Em qual esporte se utiliza um cavalo nas competições?', ['Ciclismo', 'Remo', 'Vela', 'Hipismo'], 3],
       ['A Liga dos Campeões da UEFA é uma competição anual de futebol entre clubes de qual continente?', ['América do Sul', 'Europa', 'África', 'Ásia'], 1],
       ['Qual país sediou a Copa do Mundo da FIFA de 2022?', ['Estados Unidos', 'Japão', 'Catar', 'Suíça'], 2],
-      ['Qual dos seguintes esportes não faz parte do triatlo?', ['Ciclismo', 'Natação', 'Corrida', 'Hipismo'], 3]]
+      ['Qual dos seguintes esportes não faz parte do triatlo?', ['Ciclismo', 'Natação', 'Corrida', 'Hipismo'], 3]
+      ['Qual país é o berço do judô e do caratê?', ['China', 'Coreia do Sul', 'Tailândia', 'Japão'], 3],
+      ['Qual é o nome da principal competição de clubes de futebol da América do Sul?', ['Copa Sul-Americana', 'Copa Libertadores da América', 'Recopa Sul-Americana', 'Copa América'], 1],
+      ['Quantos corredores compõem uma equipe em uma prova olímpica de revezamento 4x100 metros?', ['2', '3', '4', '5'], 2],
+      ['Quais são as três armas utilizadas nas competições oficiais de esgrima?', ['Florete, espada e sabre', 'Lança, adaga e florete', 'Espada, katana e sabre', 'Florete, bastão e espada'], 0],
+      ['Qual é o comprimento oficial de uma piscina olímpica?', ['25 metros', '50 metros', '75 metros', '100 metros'], 1]]
   },
 
   {
@@ -213,7 +229,6 @@ const categories = [
       ['Qual é o nome da arte japonesa de dobrar papel em formas e figuras decorativas?', ['Sumi-e', 'Origami', 'Ukiyo-e', 'Haiku'], 1],
       ['Qual era a nacionalidade do pintor surrealista Salvador Dalí?', ['Italiana', 'Francesa', 'Espanhola', 'Portuguesa'], 2],
       ['Qual destas pinturas Johannes Vermeer NÃO pintou?', ['Bacchus', 'Moça com Brinco de Pérola', 'A Leiteira', 'A Rendeira'], 0],
-      ['Qual destes é o nome de uma marca famosa de marcadores?', ['Dopix', 'Cofix', 'Marx', 'Copic'], 3],
       ['Quem pintou \'O Grito\'?', ['Vincent van Gogh', 'Edvard Munch', 'Pablo Picasso', 'Henri Matisse'], 1],
       ['Qual era a nacionalidade do famoso artista Van Gogh?', ['Francesa', 'Russa', 'Holandesa', 'Polonesa'], 2],
       ['Quem pintou o quadro \'Nighthawks\'?', ['Edward Hopper', 'Johannes Vermeer', 'Vincent van Gogh', 'Salvador Dalí'], 0],
@@ -224,7 +239,34 @@ const categories = [
       ['Quando foi concluída a pintura \'A Persistência da Memória\', de Salvador Dalí?', ['1932', '1929', '1934', '1931'], 3],
       ['Qual era a nacionalidade do famoso artista Pablo Picasso?', ['Francesa', 'Espanhola', 'Italiana', 'Alemã'], 1],
       ['A pintura \'A Noite Estrelada\', de Vincent van Gogh, fez parte de qual movimento artístico?', ['Romantismo', 'Neoclassicismo', 'Pós-Impressionismo', 'Impressionismo'], 2],
-      ['Qual destas cores NÃO aparece em \'Broadway Boogie-Woogie\', de Mondrian?', ['Verde', 'Azul', 'Amarelo', 'Vermelho'], 0]]
+      ['Qual destas cores NÃO aparece em \'Broadway Boogie-Woogie\', de Mondrian?', ['Verde', 'Azul', 'Amarelo', 'Vermelho'], 0]
+      ['Qual pintor espanhol criou a famosa obra antiguerra "Guernica"?', ['Salvador Dalí', 'Pablo Picasso', 'Joan Miró', 'Francisco Goya'], 1],
+      ['Quem pintou "O Nascimento de Vênus", obra-prima do Renascimento italiano?', ['Sandro Botticelli', 'Rafael Sanzio', 'Ticiano', 'Caravaggio'], 0],
+      ['Qual pintor brasileiro é o autor da famosa série de pinturas "Os Retirantes"?', ['Di Cavalcanti', 'Lasar Segall', 'Vicente do Rego Monteiro', 'Candido Portinari'], 3],
+      ['Qual artista mexicana ficou mundialmente famosa por seus autorretratos e por incorporar elementos da cultura popular de seu país?', ['Frida Kahlo', 'Remedios Varo', 'Tamara de Lempicka', 'Leonora Carrington'], 0],
+      ['Qual movimento artístico teve Claude Monet como um de seus principais fundadores?', ['Surrealismo', 'Impressionismo', 'Barroco', 'Realismo'], 1],
+      ['Quem esculpiu a famosa obra de bronze "O Pensador"?', ['Donatello', 'Antonio Canova', 'Auguste Rodin', 'Constantin Brâncuși'], 2],
+      ['Quais são as três cores primárias tradicionais na pintura (modelo RYB)?', ['Verde, laranja e roxo', 'Ciano, magenta e amarelo', 'Azul, verde e vermelho', 'Vermelho, amarelo e azul'], 3],
+      ['Qual artista brasileiro do período Barroco ficou conhecido como Aleijadinho?', ['Antônio Francisco Lisboa', 'Manuel da Costa Ataíde', 'Victor Meirelles', 'Pedro Américo'], 0],
+      ['Qual artista norte-americano foi um dos principais nomes da Pop Art, famoso por suas serigrafias de latas de sopa Campbell?', ['Roy Lichtenstein', 'Keith Haring', 'Andy Warhol', 'Jean-Michel Basquiat'], 2],
+      ['Em qual museu de Paris está exposta a pintura Mona Lisa?', ['Museu d\'Orsay', 'Centro Pompidou', 'Museu Rodin', 'Museu do Louvre'], 3],
+      ['Qual pintor brasileiro é o autor do quadro histórico "Independência ou Morte" (O Grito do Ipiranga)?', ['Pedro Américo', 'Victor Meirelles', 'Almeida Júnior', 'Rodolfo Amoedo'], 0],
+      ['Qual técnica de pintura utiliza pigmentos dissolvidos em água sobre papel?', ['Têmpera', 'Aquarela', 'Óleo sobre tela', 'Afresco'], 1],
+      ['Qual arquiteto brasileiro projetou os principais edifícios públicos de Brasília?', ['Lúcio Costa', 'Ruy Ohtake', 'Paulo Mendes da Rocha', 'Oscar Niemeyer'], 3],
+      ['Qual é o nome da técnica de pintura mural feita sobre reboco ainda úmido?', ['Mosaico', 'Afresco', 'Xilogravura', 'Guache'], 1],
+      ['Qual artista espanhol pintou "As Meninas" em 1656, obra-prima do Barroco?', ['El Greco', 'Francisco Goya', 'Diego Velázquez', 'Bartolomé Esteban Murillo'], 2],
+      ['Qual é a cor secundária obtida ao misturar azul e amarelo?', ['Roxo', 'Laranja', 'Marrom', 'Verde'], 3],
+      ['Qual pintor francês criou uma famosa série de pinturas de ninfeias (nenúfares) em seu jardim em Giverny?', ['Claude Monet', 'Pierre-Auguste Renoir', 'Edgar Degas', 'Camille Pissarro'], 0],
+      ['Qual movimento artístico brasileiro teve seu marco inicial na Semana de Arte Moderna de 1922?', ['Concretismo', 'Modernismo', 'Tropicália', 'Parnasianismo'], 1],
+      ['Qual artista expressionista brasileira teve sua exposição de 1917 criticada por Monteiro Lobato?', ['Tarsila do Amaral', 'Lygia Pape', 'Anita Malfatti', 'Adriana Varejão'], 2],
+      ['Qual técnica artística consiste em gravar uma imagem em relevo sobre uma matriz de madeira para impressão?', ['Litografia', 'Serigrafia', 'Calcogravura', 'Xilogravura'], 3],
+      ['Qual famosa escultura grega antiga, exposta no Louvre, é conhecida por não possuir os braços?', ['Vitória de Samotrácia', 'Discóbolo', 'Laocoonte e Seus Filhos', 'Vênus de Milo'], 3],
+      ['Qual artista brasileiro contemporâneo ficou famoso por suas obras coloridas inspiradas no cubismo e na pop art, como "O Abraço"?', ['Vik Muniz', 'Os Gemeos', 'Romero Britto', 'Eduardo Kobra'], 20],
+      ['Quais sentimentos ou gêneros clássicos são representados pelas duas máscaras tradicionais que simbolizam o teatro?', ['Alegria e Tristeza', 'Luz e Sombra', 'Vida e Morte', 'Tragédia e Comédia'], 3],
+      ['Quem escreveu a famosa peça teatral "Hamlet"?', ['William Shakespeare', 'Miguel de Cervantes', 'Molière', 'Oscar Wilde'], 0],
+      ['Qual famoso compositor alemão compôs a "Nona Sinfonia" mesmo estando surdo?', ['Ludwig van Beethoven', 'Wolfgang Amadeus Mozart', 'Johann Sebastian Bach', 'Frédéric Chopin'], 0],
+      ['Qual material moldável é tradicionalmente usado na cerâmica para criar vasos e esculturas antes de ir ao forno?', ['Vidro', 'Metal', 'Argila', 'Papel'], 2],
+      ['Qual ritmo e dança brasileiros são os principais protagonistas dos desfiles de Carnaval no Rio de Janeiro?', ['Frevo', 'Samba', 'Forró', 'Maracatu'], 1]]
   },
 
   {
@@ -315,7 +357,32 @@ const categories = [
       ['Este sistema operacional móvel tinha a maior participação de mercado em 2012.', ['Android', 'BlackBerry', 'iOS', 'Symbian'], 2],
       ['Qual é o atalho de teclado mais usado para a função \'Copiar\' no sistema operacional Windows?', ['Ctrl + X', 'Alt + C', 'Alt + X', 'Ctrl + C'], 3],
       ['O que significa a sigla de software JVM?', ['Java Virtual Machine (Máquina Virtual Java)', 'Java Vendor Machine', 'Java Visual Machine', 'Just Virtual Machine'], 0],
-      ['Quando o Gmail foi lançado, quanto espaço de armazenamento ele oferecia para os seus e-mails?', ['512MB', '1GB', '5GB', 'Ilimitado'], 1]]
+      ['Quando o Gmail foi lançado, quanto espaço de armazenamento ele oferecia para os seus e-mails?', ['512MB', '1GB', '5GB', 'Ilimitado'], 1]
+      ['Qual é o símbolo químico do hélio?', ['H', 'He', 'Hg', 'Hs'], 1],
+      ['Quantos planetas existem no nosso Sistema Solar?', ['Nove', 'Sete', 'Oito', 'Dez'], 2],
+      ['71% da superfície da Terra é coberta por:', ['Desertos', 'Continentes', 'Florestas', 'Água'], 3],
+      ['Qual elemento químico tem o símbolo "S"?', ['Enxofre', 'Sódio', 'Silício', 'Estanho'], 0],
+      ['Qual gás compõe cerca de 78% da atmosfera da Terra?', ['Oxigênio', 'Nitrogênio', 'Argônio', 'Dióxido de carbono'], 1],
+      ['Qual missão Apollo foi a primeira a pousar na Lua?', ['Apollo 10', 'Apollo 9', 'Apollo 11', 'Apollo 13'], 2],
+      ['O que Gregor Mendel usou para estudar os cruzamentos genéticos?', ['Gatos', 'Flores', 'Papagaios', 'Ervilhas'], 3],
+      ['Qual é o planeta mais quente do Sistema Solar?', ['Vênus', 'Marte', 'Mercúrio', 'Júpiter'], 0],
+      ['Qual é a camada fina e mais externa da Terra?', ['Exosfera', 'Crosta', 'Manto', 'Núcleo externo'], 1],
+      ['Qual elemento, quando submetido a calor e pressão extremos, forma diamantes?', ['Nitrogênio', 'Oxigênio', 'Carbono', 'Hidrogênio'], 2],
+      ['O que existe no centro da nossa galáxia?', ['Um buraco de minhoca', 'Uma supernova', 'Um quasar', 'Um buraco negro'], 3],
+      ['Qual é a unidade padrão de tempo no Sistema Internacional (SI)?', ['Segundo', 'Minuto', 'Hora', 'Dia'], 0],
+      ['Qual é o maior planeta do Sistema Solar?', ['Saturno', 'Júpiter', 'Terra', 'Marte'], 1],
+      ['A principal diferença entre uma célula eucarionte e uma célula procarionte é:', ['O tamanho geral', 'A presença ou ausência de certas organelas', 'A presença ou ausência de um núcleo', 'O modo de reprodução'], 2],
+      ['Qual animal faz parte do mais famoso experimento mental de Schrödinger?', ['Cachorro', 'Morcego', 'Borboleta', 'Gato'], 3],
+      ['Quem formulou a Lei da Gravitação Universal?', ['Isaac Newton', 'Galileu Galilei', 'Charles Darwin', 'Albert Einstein'], 0],
+      ['Qual é a unidade padrão de temperatura no Sistema Internacional (SI)?', ['Fahrenheit', 'Kelvin', 'Celsius', 'Rankine'], 1],
+      ['Qual é o osso mais longo do corpo humano?', ['Escápula', 'Fíbula', 'Fêmur', 'Ulna'], 2],
+      ['Quantas cavidades (câmaras) tem o coração humano?', ['2', '6', '3', '4'], 3],
+      ['Quantos pares de cromossomos existem nas células somáticas humanas?', ['23', '21', '22', '24'], 0],
+      ['Qual organela é responsável pela síntese de DNA nas células?', ['Ribossomos', 'Núcleo', 'Lisossomos', 'Mitocôndrias'], 1],
+      ['Qual vitamina é produzida pelo corpo humano quando a pele é exposta à luz solar?', ['Vitamina A', 'Vitamina C', 'Vitamina D', 'Vitamina B12'], 2],
+      ['Qual é o maior mamífero do planeta Terra?', ['Elefante-africano', 'Girafa', 'Tubarão-baleia', 'Baleia-azul'], 3],
+      ['Qual é o satélite natural da Terra?', ['Lua', 'Marte', 'Vênus', 'Sol'], 0],
+      ['Em que temperatura a água pura entra em ebulição ao nível do mar?', ['50 °C', '100 °C', '0 °C', '200 °C'], 1]]
   },
 
   {
@@ -358,7 +425,18 @@ const categories = [
       ['Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número par?', ['50%', '25%', '33%', '60%'], 0],
       ['Qual é o máximo divisor comum (MDC) entre 12 e 18?', ['3', '6', '9', '12'], 1],
       ['Como é chamada a linha reta que liga o centro de um círculo a qualquer ponto de sua borda?', ['Diâmetro', 'Corda', 'Raio', 'Tangente'], 2],
-      ['Quanto é qualquer número diferente de zero elevado à potência zero?', ['0', 'Ele mesmo', 'Infinito', '1'], 3]]
+      ['Quanto é qualquer número diferente de zero elevado à potência zero?', ['0', 'Ele mesmo', 'Infinito', '1'], 3]
+      ['Qual é o nome do número superior em uma fração?', ['Denominador', 'Quociente', 'Numerador', 'Divisor'], 2],
+      ['Quanto é a soma dos ângulos internos de um quadrado?', ['180°', '270°', '90°', '360°'], 3],
+      ['Qual é a raiz cúbica de 27?', ['3', '9', '6', '2'], 0],
+      ['Como é chamado um ângulo que mede exatamente 90°?', ['Agudo', 'Reto', 'Obtuso', 'Raso'], 1],
+      ['Qual é o resultado de 7 × 9?', ['56', '72', '63', '64'], 2],
+      ['Qual é o mínimo múltiplo comum (MMC) entre 4 e 6?', ['12', '24', '2', '10'], 0],
+      ['Em um triângulo retângulo, como é chamado o lado oposto ao ângulo reto?', ['Cateto', 'Hipotenusa', 'Base', 'Mediana'], 1],
+      ['Quanto é 25% de 80?', ['15', '25', '20', '40'], 2],
+      ['Qual é a mediana do conjunto de números: 3, 7, 9, 12, 15?', ['7', '12', '10', '9'], 3]
+      ['Quantos segundos há em uma hora?', ['3600', '60', '600', '1200'], 0],
+      ['Como é chamado um triângulo que possui os três lados com a mesma medida?', ['Isósceles', 'Equilátero', 'Escaleno', 'Obtusângulo'], 1]]
   }
 ];
 const $ = id => document.getElementById(id);
