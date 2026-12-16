@@ -567,7 +567,7 @@ $('next').onclick = () => {
   else showWheel();
 };
 
-// ---------- Backend compartilhado: Firebase Auth + Firestore ----------
+// Backend compartilhado: Firebase Auth + Firestore
 // Configure em firebase-config.js (veja FIREBASE-SETUP.md).
 const firebaseConfig = window.GECET_FIREBASE || {};
 const backendReady = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
@@ -708,43 +708,74 @@ function showRanking(top, mine, rank, uid, note) {
   show('ranking', 'ranking-title');
 }
 
+// Tela intermediária: aparece depois do login (ou de entrar como visitante) e ao fim de cada partida.
+let session = false;
+function showMenu() {
+  session = true;
+  $('menu-name').textContent = player + ', o que você quer fazer?';
+  $('menu-error').textContent = '';
+  show('menu', 'play');
+}
+
+function showStart() {
+  $('start-error').textContent = '';
+  show('start', 'start-play');
+}
+
 function leave() {
   if (user) signOutQuietly();
   user = null;
+  session = false;
   $('form').reset();
   $('auth-error').textContent = '';
-  show('auth', 'email');
+  showStart();
 }
-$('home').onclick = leave;
-$('view-credits').onclick = () => show('credits', 'credits-title');
-$('credits-back').onclick = () => show('auth', 'email');
-// Ver o pódio direto da tela de login, sem jogar.
-$('view-ranking').onclick = async () => {
-  $('view-ranking').disabled = true;
-  $('auth-error').textContent = 'Carregando ranking...';
+$('start-play').onclick = () => {
+  $('auth-error').textContent = '';
+  show('auth', 'email');
+};
+$('start-credits').onclick = () => show('credits', 'credits-title');
+$('auth-home').onclick = leave;
+$('home').onclick = () => (session ? showMenu() : showStart());
+$('play').onclick = resetGame;
+$('menu-exit').onclick = leave;
+$('credits-back').onclick = () => (session ? showMenu() : showStart());
+// Ver o pódio sem jogar (da tela de login ou do menu). Com conta, mostra também a sua posição.
+async function viewRanking(button, errorEl) {
+  button.disabled = true;
+  errorEl.textContent = 'Carregando ranking...';
   try {
     const load = async () => {
       const { store, db } = await backend();
-      return store.getDocs(store.query(store.collection(db, 'scores'), store.orderBy('key', 'desc'), store.limit(5)));
+      let mine = null;
+      if (user) {
+        const own = await store.getDoc(store.doc(db, 'scores', user.uid));
+        if (own.exists()) mine = own.data();
+      }
+      if (mine) return { ...(await fetchRanking(mine.key ?? scoreKey(mine.score, mine.at))), mine };
+      const snap = await store.getDocs(store.query(store.collection(db, 'scores'), store.orderBy('key', 'desc'), store.limit(5)));
+      return { top: snap.docs.map(doc => ({ uid: doc.id, ...doc.data() })), rank: Infinity, mine: null };
     };
-    const snap = await Promise.race([load(), new Promise((_, reject) => setTimeout(() => reject({ code: 'timeout' }), 10000))]);
-    $('auth-error').textContent = '';
-    showRanking(snap.docs.map(doc => ({ uid: doc.id, ...doc.data() })), null, Infinity, null, 'Ranking geral.');
+    const { top, rank, mine } = await Promise.race([load(), new Promise((_, reject) => setTimeout(() => reject({ code: 'timeout' }), 10000))]);
+    errorEl.textContent = '';
+    showRanking(top, mine && { ...mine, name: mine.name ?? player }, rank, user && user.uid, 'Ranking geral.');
   } catch (error) {
-    $('auth-error').textContent = 'Ranking indisponível: ' + (errorMessages[error.code] || 'não foi possível falar com o servidor.');
+    errorEl.textContent = 'Ranking indisponível: ' + (errorMessages[error.code] || 'não foi possível falar com o servidor.');
   } finally {
-    $('view-ranking').disabled = false;
+    button.disabled = false;
   }
-};
+}
+$('start-ranking').onclick = () => viewRanking($('start-ranking'), $('start-error'));
+$('menu-ranking').onclick = () => viewRanking($('menu-ranking'), $('menu-error'));
 // Sair no meio da partida mantém os pontos já feitos no ranking.
 $('exit').onclick = () => {
   if (user && score > 0) finishGame();
-  else leave();
+  else showMenu();
 };
 $('guest').onclick = () => {
   player = 'Visitante';
   user = null;
-  resetGame();
+  showMenu();
 };
 
 $('switch').onclick = () => {
@@ -783,7 +814,7 @@ $('form').onsubmit = async event => {
     player = user.name;
     $('form').reset();
     if (signup) $('switch').onclick();
-    resetGame();
+    showMenu();
   } catch (error) {
     $('auth-error').textContent = errorMessages[error.code] || 'Não foi possível entrar agora. Tente novamente ou jogue como visitante.';
   } finally {

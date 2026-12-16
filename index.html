@@ -1,58 +1,94 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GECET Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="firebase-config.js"></script>
   <script src="game.js" defer></script>
 </head>
+
 <body>
   <main>
-    <section class="stage auth" id="auth">
-        <form class="card" id="form">
-          <h1 id="auth-title">LOGIN</h1>
-          <label id="name-field" hidden>Nome de usuário<input id="name" autocomplete="username" minlength="3" maxlength="20" disabled></label>
-          <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
-          <label>Senha<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
-          <p id="auth-error" role="status"></p>
-          <button class="primary" id="submit">Entrar</button>
-          <p><button class="link" type="button" id="switch">Não tem uma conta? Faça seu cadastro</button></p>
-          <p><button class="link" type="button" id="guest">Jogar como visitante</button></p>
-          <p><button class="link" type="button" id="view-ranking">Ver pódio</button> <button class="link" type="button" id="view-credits">Créditos</button></p>
-        </form>
+    <section class="stage start" id="start" aria-label="Tela inicial">
+      <div class="start-buttons">
+        <button type="button" id="start-play">Jogar</button>
+        <button type="button" id="start-ranking">Ranking</button>
+        <button type="button" id="start-credits">Créditos</button>
+      </div>
+      <p class="start-error" id="start-error" role="status"></p>
+    </section>
+    <section class="stage auth" id="auth" hidden>
+      <form class="card" id="form">
+        <h1 id="auth-title">LOGIN</h1>
+        <label id="name-field" hidden>Nome de usuário<input id="name" autocomplete="username" minlength="3"
+            maxlength="20" disabled></label>
+        <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
+        <p id="auth-error" role="status"></p>
+        <button class="primary" id="submit">Entrar</button>
+        <p><button class="link" type="button" id="switch">Não tem uma conta? Faça seu cadastro</button></p>
+        <p><button class="link" type="button" id="guest">Jogar como visitante</button></p>
+        <p><button class="link" type="button" id="auth-home">Voltar ao início</button></p>
+      </form>
+    </section>
+    <section class="stage menu" id="menu" aria-labelledby="menu-title" hidden>
+      <img class="logo" alt="" src="assets/logo.svg">
+      <h1 id="menu-title" tabindex="-1">BEM-VINDO(A)!</h1>
+      <p class="menu-sub" id="menu-name"></p>
+      <div class="menu-buttons">
+        <button type="button" id="play">Jogar</button>
+        <button type="button" id="menu-ranking">Ver Ranking</button>
+        <button type="button" id="menu-exit">Sair</button>
+      </div>
+      <p class="menu-error" id="menu-error" role="status"></p>
     </section>
     <section class="stage wheel" id="wheel" aria-label="Roleta" hidden>
-        <span class="badge points" id="points"></span><span class="badge errors" id="errors"></span>
-        <button class="link exit" id="exit">Sair</button>
-        <span class="round" id="round"></span>
-        <div class="strip" id="strip" aria-hidden="true"></div>
-        <img class="pointer" alt="" src="assets/ponteiro.svg">
-        <button class="primary spin" id="spin">Girar roleta</button>
-        <div class="reveal" id="reveal" aria-live="polite" hidden>CATEGORIA<strong id="category"></strong></div>
+      <span class="badge points" id="points"></span><span class="badge errors" id="errors"></span>
+      <button class="link exit" id="exit">Sair</button>
+      <span class="round" id="round"></span>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <img class="pointer" alt="" src="assets/ponteiro.svg">
+      <button class="primary spin" id="spin">Girar roleta</button>
+      <div class="reveal" id="reveal" aria-live="polite" hidden>CATEGORIA<strong id="category"></strong></div>
     </section>
     <section class="stage quiz" id="quiz" hidden>
-        <div class="timer" id="timer" role="progressbar" aria-label="Tempo restante" aria-valuemin="0" aria-valuemax="30"><div></div></div>
-        <h1 id="question" tabindex="-1"></h1>
-        <div class="answers" id="answers"></div>
-        <p class="feedback" id="feedback" role="status"></p>
-        <button class="primary next" id="next" hidden>Continuar</button>
+      <div class="timer" id="timer" role="progressbar" aria-label="Tempo restante" aria-valuemin="0" aria-valuemax="30">
+        <div></div>
+      </div>
+      <h1 id="question" tabindex="-1"></h1>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <button class="primary next" id="next" hidden>Continuar</button>
     </section>
     <section class="stage ranking" id="ranking" aria-labelledby="ranking-title" hidden>
-        <h1 id="ranking-title" tabindex="-1">RANKING</h1>
-        <p class="ranking-note" id="ranking-note" role="status"></p>
-        <div class="board">
-          <div class="podium">
-            <div class="place p2" id="place2"><div class="who"><span class="name"></span><span class="pts"></span></div><div class="block">2º</div></div>
-            <div class="place p1" id="place1"><div class="who"><span class="name"></span><span class="pts"></span></div><div class="block">1º</div></div>
-            <div class="place p3" id="place3"><div class="who"><span class="name"></span><span class="pts"></span></div><div class="block">3º</div></div>
+      <img class="logo" alt="" src="assets/logo.svg">
+      <h1 id="ranking-title" tabindex="-1">RANKING</h1>
+      <p class="ranking-note" id="ranking-note" role="status"></p>
+      <div class="board">
+        <div class="podium">
+          <div class="place p2" id="place2">
+            <div class="who"><span class="name"></span><span class="pts"></span></div>
+            <div class="block">2º</div>
           </div>
-          <div class="panel">
-            <ol class="rank-list" id="rank-list"></ol>
-            <button class="home" id="home">Voltar ao início</button>
+          <div class="place p1" id="place1">
+            <div class="who"><span class="name"></span><span class="pts"></span></div>
+            <div class="block">1º</div>
+          </div>
+          <div class="place p3" id="place3">
+            <div class="who"><span class="name"></span><span class="pts"></span></div>
+            <div class="block">3º</div>
           </div>
         </div>
+        <div class="panel">
+          <ol class="rank-list" id="rank-list"></ol>
+        </div>
+        <button class="home" id="home">Voltar ao início</button>
+      </div>
     </section>
     <section class="stage credits" id="credits" aria-labelledby="credits-title" hidden>
       <img class="logo" alt="" src="assets/logo.svg">
@@ -60,21 +96,50 @@
       <div class="cols">
         <div>
           <h2>Coordenação</h2>
-          <ul><li>Profa. Dra. Rogéria Cristiane Gratão de Souza</li></ul>
+          <ul>
+            <li>Profa. Dra. Rogéria Cristiane Gratão de Souza</li>
+          </ul>
           <h2>Produção</h2>
           <ul>
-            <li>Ana Clara Couto Galavoti</li><li>Beatriz Cristina Sossai Arle</li><li>Clarisse Midori Yoshimura Torres</li><li>Júlia Dias Feitosa</li><li>Letícia Mariano Monteiro da Silva</li><li>Laura Takitani Ishi</li><li>Maria Clara de Oliveira Castilho</li><li>Maria Eduarda Souza Gonçales</li><li>Mariana Elias Rosset da Silveira</li><li>Morgana Alves da Silva Evangelista</li><li>Rafaela Granado Castilho</li><li>Samya Suart Bigarani</li><li>Vitória Rossano Reis</li>
+            <li>Beatriz Cristina Sossai Arle</li>
+            <li>Clarisse Midori Yoshimura Torres</li>
+            <li>Júlia Dias Feitosa</li>
+            <li>Laura Takitani Ishi</li>
+            <li>Letícia Mariano Monteiro da Silva</li>
+            <li>Maria Eduarda Souza Gonçales</li>
+            <li>Mariana Elias Rosset da Silveira</li>
+            <li>Morgana Alves da Silva Evangelista</li>
+            <li>Rafaela Granado Castilho</li>
+            <li>Samya Suart Bigarani</li>
+            <li>Vitória Rossano Reis</li>
           </ul>
         </div>
         <div>
           <h2>Revisão</h2>
           <ul>
-            <li>Ana Beatriz Silva Zerati</li><li>Analice Costacurta Brandi</li><li>Bianca Aissa Santos</li><li>Camila Faria Afonso Lages</li><li>Giovana Augusta Benvenuto</li><li>Helen Santos Picoli</li><li>Isabela Mendes de Oliveira</li><li>Lilian Esquinelato da Silva</li><li>Marilaine Colnago</li><li>Maria Augusta Croys Felthes Santos</li><li>Marina Cardoso dos Santos Martins</li><li>Monica Abrantes Galindo de Oliveira</li><li>Naiara Lima Costa</li><li>Tatiana Pinheiro de Assis Pontes</li><li>Wallace Casaca</li>
+            <li>Ana Beatriz Silva Zerati</li>
+            <li>Ana Clara Couto Galavoti</li>
+            <li>Analice Costacurta Brandi</li>
+            <li>Bianca Aissa Santos</li>
+            <li>Camila Faria Afonso Lages</li>
+            <li>Giovana Augusta Benvenuto</li>
+            <li>Helen Santos Picoli</li>
+            <li>Isabela Mendes de Oliveira</li>
+            <li>Lilian Esquinelato da Silva</li>
+            <li>Marilaine Colnago</li>
+            <li>Maria Augusta Croys Felthes Santos</li>
+            <li>Maria Clara de Oliveira Castilho</li>
+            <li>Marina Cardoso dos Santos Martins</li>
+            <li>Monica Abrantes Galindo de Oliveira</li>
+            <li>Naiara Lima Costa</li>
+            <li>Tatiana Pinheiro de Assis Pontes</li>
+            <li>Wallace Casaca</li>
           </ul>
         </div>
       </div>
-      <button class="link back" id="credits-back" type="button">Voltar</button>
+      <button class="link back" id="credits-back" type="button">Sair</button>
     </section>
   </main>
 </body>
+
 </html>
