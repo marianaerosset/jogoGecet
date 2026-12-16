@@ -1084,7 +1084,7 @@ button:disabled {
 .menu {
   background-image: url("assets/fim.svg");
 }
-/* Tela inicial (inicial.svg) */
+
 .start {
   background-image: url("assets/inicial.svg");
   font-family: "Exo 2", "Segoe UI Black", "Arial Black", system-ui, sans-serif;
@@ -1127,7 +1127,6 @@ button:disabled {
   font-size: 2.4cqw;
 }
 
-/* Jogar já está desenhado no fundo inicial.svg: botão transparente sobre ele em 16:9. */
 @media not ((max-width: 650px) and (orientation: portrait)) {
   .start-buttons #start-play {
     background: transparent;

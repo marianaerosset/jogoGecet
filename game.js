@@ -567,8 +567,7 @@ $('next').onclick = () => {
   else showWheel();
 };
 
-// Backend compartilhado: Firebase Auth + Firestore
-// Configure em firebase-config.js (veja FIREBASE-SETUP.md).
+// Backend compartilhado: Firebase Auth + Firestore.
 const firebaseConfig = window.GECET_FIREBASE || {};
 const backendReady = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 const sdkUrl = 'https://www.gstatic.com/firebasejs/10.12.2/';
