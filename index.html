@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="firebase-config.js"></script>
   <script src="game.js" defer></script>
 </head>
 
@@ -25,8 +24,10 @@
     <section class="stage auth" id="auth" hidden>
       <form class="card" id="form">
         <h1 id="auth-title">LOGIN</h1>
-        <label id="name-field" hidden>Nome de usuário<input id="name" autocomplete="username" minlength="3"
-            maxlength="20" disabled></label>
+        <label id="name-field" hidden>
+  Nome de usuário
+  <input id="name" autocomplete="username" minlength="3" maxlength="20" disabled>
+</label>>
         <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
         <label>Senha<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
         <p id="auth-error" role="status"></p>
