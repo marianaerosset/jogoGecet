@@ -613,22 +613,6 @@ button:disabled {
   font-size: 14cqw;
 }
 
-.credits .logo {
-  position: absolute;
-  left: 3.5%;
-  top: 4%;
-  width: 7cqw;
-  height: 7cqw;
-  border-radius: 50%;
-  background: #84c4e4;
-  border: .3cqw solid #ff6f68;
-  display: grid;
-  place-items: center;
-  color: #02587d;
-  font-weight: 900;
-  font-size: 2cqw;
-}
-
 .credits h1 {
   position: absolute;
   left: 8.5%;
@@ -704,13 +688,6 @@ button:disabled {
   background: url("assets/creditos.svg") center/100% 100% no-repeat;
 }
 
-.credits .logo {
-  background: none;
-  border: 0;
-  border-radius: 0;
-  object-fit: contain;
-}
-
 .credits h1 {
   top: 16%;
   font-size: 3.9cqw;
@@ -721,13 +698,6 @@ button:disabled {
   top: 25.3%;
   gap: 0;
   grid-template-columns: 49% 1fr;
-}
-
-.credits .logo {
-  width: 6cqw;
-  height: 6cqw;
-  left: 3.4%;
-  top: 4%;
 }
 
 .credits {
@@ -795,13 +765,6 @@ button:disabled {
   background: #6bb2d6;
 }
 
-.credits .logo {
-  width: 6.4cqw;
-  height: 6.4cqw;
-  left: 3.4%;
-  top: 4.3%;
-}
-
 .credits h1 {
   right: 4%;
   top: 12.5%;
@@ -839,15 +802,6 @@ button:disabled {
   .ranking {
     font-family: "Exo 2", "Segoe UI Black", "Arial Black", system-ui, sans-serif;
     font-weight: 800;
-  }
-
-  .ranking .logo {
-    position: absolute;
-    left: 3.4%;
-    top: 4.3%;
-    width: 6.4cqw;
-    height: 6.4cqw;
-    object-fit: contain;
   }
 
   .ranking h1 {
@@ -993,15 +947,6 @@ button:disabled {
   font-weight: 900;
   color: #ff6f68;
   text-align: center;
-}
-
-.menu .logo {
-  position: absolute;
-  left: 3.4%;
-  top: 4.3%;
-  width: 6.4cqw;
-  height: 6.4cqw;
-  object-fit: contain;
 }
 
 .menu h1 {
@@ -1168,5 +1113,41 @@ button:disabled {
   .start-error {
     inset: 84vh 4vw auto;
     font-size: 3.4vw;
+  }
+}
+
+/* Botão azul de voltar ao início na tela de login (igual ao dos créditos) */
+.auth .back {
+  position: absolute;
+  left: 84%;
+  bottom: 2.9%;
+  width: 14.4%;
+  height: 6.3%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 2em;
+  background: #84c4e4;
+  color: #fff;
+  font-family: "Exo 2", "Segoe UI Black", "Arial Black", system-ui, sans-serif;
+  font-size: 2.6cqw;
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.auth .back:hover {
+  background: #6bb2d6;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .auth .back {
+    left: auto;
+    right: 5vw;
+    bottom: 3vh;
+    width: 34vw;
+    height: 11vw;
+    font-size: 4.8vw;
   }
 }

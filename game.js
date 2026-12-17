@@ -726,15 +726,24 @@ function leave() {
   user = null;
   session = false;
   $('form').reset();
+  if (signup) $('switch').onclick();
   $('auth-error').textContent = '';
   showStart();
 }
 $('start-play').onclick = () => {
+  if (signup) $('switch').onclick();
   $('auth-error').textContent = '';
   show('auth', 'email');
 };
 $('start-credits').onclick = () => show('credits', 'credits-title');
-$('auth-home').onclick = leave;
+$('auth-home').onclick = () => {
+  if (signup) {
+    $('form').reset();
+    $('switch').onclick();
+  } else {
+    leave();
+  }
+};
 $('home').onclick = () => (session ? showMenu() : showStart());
 $('play').onclick = resetGame;
 $('menu-exit').onclick = leave;
@@ -795,7 +804,7 @@ $('form').onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
   busy = true;
-  $('submit').disabled = $('switch').disabled = $('guest').disabled = true;
+  $('submit').disabled = $('switch').disabled = $('guest').disabled = $('auth-home').disabled = true;
   $('auth-error').textContent = '';
   const email = $('email').value.trim().toLowerCase();
   const password = $('password').value;
@@ -818,7 +827,7 @@ $('form').onsubmit = async event => {
     $('auth-error').textContent = errorMessages[error.code] || 'Não foi possível entrar agora. Tente novamente ou jogue como visitante.';
   } finally {
     busy = false;
-    $('submit').disabled = $('switch').disabled = $('guest').disabled = false;
+    $('submit').disabled = $('switch').disabled = $('guest').disabled = $('auth-home').disabled = false;
   }
 };
 
