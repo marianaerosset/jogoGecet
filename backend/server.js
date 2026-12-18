@@ -5,7 +5,6 @@ require("dotenv").config();
 const rankingRoutes = require("./routes/ranking");
 const authRoutes = require("./routes/auth");
 
-const pool = require("./database/connection");
 const questionsRoutes = require("./routes/questions");
 const gamesRoutes = require("./routes/games");
 

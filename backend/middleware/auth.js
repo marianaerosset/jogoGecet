@@ -1,6 +1,10 @@
 
 const jwt = require("jsonwebtoken");
 
+if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET não configurado no arquivo .env");
+}
+
 // Verifica se o usuário está autenticado
 function authenticateToken(req, res, next) {
     const authHeader = req.headers.authorization;
